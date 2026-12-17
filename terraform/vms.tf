@@ -82,6 +82,15 @@ resource "azurerm_linux_virtual_machine" "vm" {
     version   = "latest"
   }
 
+  dynamic "plan" {
+    for_each = each.value.image_requires_plan ? [1] : []
+    content {
+      publisher = each.value.image_publisher
+      product   = each.value.image_offer
+      name      = "gen2"
+    }
+  }
+
   secure_boot_enabled = true
   vtpm_enabled        = true
 }
