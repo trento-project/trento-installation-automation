@@ -26,6 +26,10 @@ on:
         description: 'Deploy to SLES 16.0'
         type: boolean
         default: true
+      sles_16_1:
+        description: 'Deploy to SLES 16.1'
+        type: boolean
+        default: true
       package_source:
         description: 'Package repository source to configure on machines (blob_storage or rolling)'
         type: string
@@ -95,6 +99,7 @@ jobs:
           sles_15_sp6: ${{ inputs.sles_15_sp6 }}
           sles_15_sp7: ${{ inputs.sles_15_sp7 }}
           sles_16_0: ${{ inputs.sles_16_0 }}
+          sles_16_1: ${{ inputs.sles_16_1 }}
 
       - name: Generate machines config CSV
         uses: ./.github/actions/generate-machines-config

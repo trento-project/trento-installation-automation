@@ -76,7 +76,7 @@ resource "azurerm_linux_virtual_machine" "vm" {
   }
 
   source_image_reference {
-    publisher = "suse"
+    publisher = each.value.image_publisher
     offer     = each.value.image_offer
     sku       = "gen2"
     version   = "latest"

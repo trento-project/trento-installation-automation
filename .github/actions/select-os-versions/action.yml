@@ -20,6 +20,9 @@ inputs:
   sles_16_0:
     description: 'Deploy to SLES 16.0'
     required: true
+  sles_16_1:
+    description: 'Deploy to SLES 16.1'
+    required: true
 
 outputs:
   os_versions:
@@ -38,6 +41,7 @@ runs:
         SLES_15_SP6: ${{ inputs.sles_15_sp6 }}
         SLES_15_SP7: ${{ inputs.sles_15_sp7 }}
         SLES_16_0: ${{ inputs.sles_16_0 }}
+        SLES_16_1: ${{ inputs.sles_16_1 }}
       run: |
         selected_versions=()
 
@@ -55,6 +59,9 @@ runs:
         fi
         if [[ "$SLES_16_0" == 'true' ]]; then
           selected_versions+=("16.0")
+        fi
+        if [[ "$SLES_16_1" == 'true' ]]; then
+          selected_versions+=("16.1")
         fi
 
         if [ ${#selected_versions[@]} -eq 0 ]; then

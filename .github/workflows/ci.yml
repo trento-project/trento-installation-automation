@@ -34,6 +34,7 @@ jobs:
       sles_15_sp6: *not_dependabot
       sles_15_sp7: true
       sles_16_0: *not_dependabot
+      sles_16_1: *not_dependabot
       package_source: 'rolling'
       skip_alerting_tests: true
       cypress_spec: '**/about.cy.js'
@@ -63,6 +64,7 @@ jobs:
             15.6
             15.7
             16.0
+            16.1
 
       - name: Azure Login
         uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0

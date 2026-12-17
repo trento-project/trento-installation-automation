@@ -18,6 +18,9 @@ locals {
     key => {
       name = "${key}${var.environment_suffix}"
 
+      # SLES 16.1 images are published under susellc, 16.0 and SLES 15 under suse
+      image_publisher = tonumber(vm.slesVersion) >= 16 && tonumber(vm.spVersion) >= 1 ? "susellc" : "suse"
+
       image_offer = tonumber(vm.slesVersion) >= 16 ? "sles-sap-${vm.slesVersion}-${vm.spVersion}-byos-x86-64" : "sles-sap-${vm.slesVersion}-sp${vm.spVersion}-byos"
 
       sp_version = vm.spVersion

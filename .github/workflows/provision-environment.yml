@@ -28,7 +28,11 @@ on:
         type: boolean
         default: true
       sles_16_0:
-        description: 'Deploy to SLES 16'
+        description: 'Deploy to SLES 16.0'
+        type: boolean
+        default: true
+      sles_16_1:
+        description: 'Deploy to SLES 16.1'
         type: boolean
         default: true
       install_rolling:
@@ -100,6 +104,7 @@ jobs:
           sles_15_sp6: ${{ inputs.sles_15_sp6 }}
           sles_15_sp7: ${{ inputs.sles_15_sp7 }}
           sles_16_0: ${{ inputs.sles_16_0 }}
+          sles_16_1: ${{ inputs.sles_16_1 }}
 
       - name: Azure Login
         uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
@@ -170,6 +175,7 @@ jobs:
       sles_15_sp6: ${{ inputs.sles_15_sp6 }}
       sles_15_sp7: ${{ inputs.sles_15_sp7 }}
       sles_16_0: ${{ inputs.sles_16_0 }}
+      sles_16_1: ${{ inputs.sles_16_1 }}
       package_source: ${{ inputs.install_rolling && 'rolling' || 'blob_storage' }}
       provision_only: ${{ inputs.provision_only }}
       skip_cypress: ${{ inputs.skip_cypress }}
