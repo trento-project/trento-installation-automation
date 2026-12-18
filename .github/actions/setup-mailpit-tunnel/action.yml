@@ -68,6 +68,13 @@ runs:
         printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
         chmod 600 ~/.ssh/id_rsa
         SSH_OPTS="-i $HOME/.ssh/id_rsa -o StrictHostKeyChecking=no"
+        # SLES 16 hardening sets AllowTcpForwarding no, which blocks ssh -R.
+        ssh $SSH_OPTS "${SSH_USERNAME}@${HOST}" '
+          f=/etc/ssh/sshd_config.d/00-complianceascode-hardening.conf
+          if [ -f "$f" ] && grep -q "^AllowTcpForwarding no$" "$f"; then
+            sudo sed -i "s/^AllowTcpForwarding no$/AllowTcpForwarding remote/" "$f"
+            sudo sshd -t && sudo systemctl reload sshd
+          fi'
         ssh $SSH_OPTS -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 \
           -E tunnel.log -N -R "${SMTP_PORT}:localhost:1025" \
           "${SSH_USERNAME}@${HOST}" &
